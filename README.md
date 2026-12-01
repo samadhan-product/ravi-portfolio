@@ -35,7 +35,7 @@ Content lives in [`src/lib/content.ts`](src/lib/content.ts) — edit text there,
 ### GitHub Pages (included)
 1. Push to a GitHub repo on `main`.
 2. **Settings → Pages → Source: GitHub Actions.**
-3. Optional custom domain: add it under Settings → Pages, point DNS at GitHub, and set the repo variable `SITE_URL` (e.g. `https://ravisinha.dev`) under Settings → Secrets and variables → Actions → Variables.
+3. Optional custom domain: add it under Settings → Pages, point DNS at GitHub, and set the repo variable `SITE_URL` (e.g. `https://ravisinhahub.com`) under Settings → Secrets and variables → Actions → Variables.
 
 The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) lints, type-checks, builds and deploys every push. Pull requests are built but not deployed.
 
