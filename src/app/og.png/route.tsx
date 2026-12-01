@@ -2,11 +2,11 @@ import { ImageResponse } from "next/og";
 import { profile } from "@/lib/content";
 
 export const dynamic = "force-static";
-export const alt = `${profile.name} — ${profile.role}`;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
 
-export default function OG() {
+const size = { width: 1200, height: 630 };
+
+// Explicit .png route (not opengraph-image.tsx) so static hosts serve it with an image content type.
+export function GET() {
   return new ImageResponse(
     (
       <div

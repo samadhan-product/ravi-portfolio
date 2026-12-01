@@ -7,7 +7,6 @@ import { TiltCard } from "./interactive";
 export default function Experience() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const role = experience[active];
 
   const onKey = (e: React.KeyboardEvent) => {
     const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
@@ -34,7 +33,7 @@ export default function Experience() {
             role="tab"
             id={`tab-${i}`}
             aria-selected={i === active}
-            aria-controls="role-panel"
+            aria-controls={`role-${i}`}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
             className={`group relative shrink-0 rounded-2xl border px-4 py-3 text-left transition lg:border-transparent lg:pl-8 ${
@@ -63,11 +62,14 @@ export default function Experience() {
           />
         ))}
         <TiltCard max={4} className="rounded-3xl">
+          {/* Every role stays in the HTML (inactive ones `hidden`) so crawlers and AI bots index the full career, not just the open tab. */}
+          {experience.map((role, i) => (
           <article
-            key={active}
-            id="role-panel"
+            key={role.company}
+            id={`role-${i}`}
             role="tabpanel"
-            aria-labelledby={`tab-${active}`}
+            aria-labelledby={`tab-${i}`}
+            hidden={i !== active}
             className="animate-[cardIn_.6s_cubic-bezier(.2,.7,.2,1)] [transform-style:preserve-3d] rounded-3xl border border-line bg-surface p-6 shadow-[0_30px_80px_-30px_var(--glow)] sm:p-10"
           >
             <header className="[transform:translateZ(40px)]">
@@ -91,6 +93,7 @@ export default function Experience() {
               ))}
             </div>
           </article>
+          ))}
         </TiltCard>
       </div>
     </div>

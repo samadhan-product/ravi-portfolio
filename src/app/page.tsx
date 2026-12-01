@@ -2,7 +2,7 @@ import Experience from "@/components/Experience";
 import { Counter, Reveal, ThemeToggle, TiltCard } from "@/components/interactive";
 import SkillSphere from "@/components/SkillSphere";
 import { AIScene, HeroScene, ReconScene } from "@/components/three";
-import { aiFocus, education, profile, stack, stats } from "@/lib/content";
+import { aiFocus, education, faqs, profile, stack, stats } from "@/lib/content";
 
 const nav = [
   ["Impact", "#impact"],
@@ -70,8 +70,13 @@ export default function Home() {
                 </p>
               </Reveal>
               <Reveal delay={100}>
-                <h1 className="mt-6 font-display text-[clamp(3.2rem,9vw,7.5rem)] leading-[0.92] tracking-tight">
-                  Building the rails <em className="text-gradient pr-[0.08em]">money</em> moves on.
+                <h1 className="mt-6">
+                  <span className="block text-xs font-medium uppercase tracking-[0.18em] text-muted">
+                    Ravi Sinha · Payments &amp; Fintech Product Leader
+                  </span>{" "}
+                  <span className="mt-4 block font-display text-[clamp(3.2rem,9vw,7.5rem)] leading-[0.92] tracking-tight">
+                    Building the rails <em className="text-gradient pr-[0.08em]">money</em> moves on.
+                  </span>
                 </h1>
               </Reveal>
               <Reveal delay={200}>
@@ -215,6 +220,21 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="faq" className="mx-auto max-w-4xl px-4 pb-28 sm:px-6 sm:pb-36">
+          <SectionHead kicker="FAQ" title={<>Quick facts, <em>straight answers.</em></>} />
+          <div className="divide-y divide-line border-y border-line">
+            {faqs.map((f, i) => (
+              <details key={f.q} open={i === 0} className="group py-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium [&::-webkit-details-marker]:hidden">
+                  <h3>{f.q}</h3>
+                  <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-accent transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-4 max-w-3xl leading-relaxed text-muted">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         <section id="contact" className="relative overflow-hidden border-t border-line px-4 py-32 text-center sm:py-44">
           <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 size-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-[140px]" />
           <Reveal className="relative">
@@ -226,7 +246,7 @@ export default function Home() {
               <a href={`mailto:${profile.email}`} className="rounded-full bg-ink px-7 py-4 font-medium text-bg transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-10px_var(--accent)]">
                 {profile.email}
               </a>
-              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line px-7 py-4 font-medium transition hover:border-ink">
+              <a href={profile.linkedin} target="_blank" rel="me noopener noreferrer" className="rounded-full border border-line px-7 py-4 font-medium transition hover:border-ink">
                 Connect on LinkedIn ↗
               </a>
             </div>

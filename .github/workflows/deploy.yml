@@ -35,6 +35,8 @@ jobs:
           # Empty when a custom domain is configured; "/<repo>" for username.github.io/<repo>.
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}
+          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
@@ -50,3 +52,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      # IndexNow tells Bing (which also powers ChatGPT search and Copilot), Yandex and others to recrawl now.
+      - name: Ping IndexNow
+        if: vars.SITE_URL != ''
+        continue-on-error: true
+        run: |
+          host=$(echo "${{ vars.SITE_URL }}" | sed -E 's#https?://##; s#/.*##')
+          curl -fsS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' -d "{
+            \"host\": \"$host\",
+            \"key\": \"7a24002797774ed670d794b3243cfbc4\",
+            \"keyLocation\": \"${{ vars.SITE_URL }}/7a24002797774ed670d794b3243cfbc4.txt\",
+            \"urlList\": [\"${{ vars.SITE_URL }}/\", \"${{ vars.SITE_URL }}/llms.txt\"]
+          }" -w "IndexNow HTTP %{http_code}\n"

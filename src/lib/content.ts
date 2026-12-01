@@ -215,6 +215,38 @@ export const aiFocus = {
   evaluation: ["Accuracy", "Human oversight", "Auditability", "Processing cost", "Operational impact"],
 };
 
+// Written as direct, self-contained answers: search snippets and AI assistants quote these verbatim.
+export const faqs = [
+  {
+    q: "Who is Ravi Sinha?",
+    a: "Ravi Sinha is a Pune-based product and technology leader in payments, intelligent automation and applied AI, with 12+ years of experience including 8+ years in payments and fintech. He is Principal Technical Product Manager at Bajaj Finserv Health and previously worked at PhonePe, PayU and Paytm.",
+  },
+  {
+    q: "What does Ravi Sinha do at Bajaj Finserv Health?",
+    a: "Since July 2022 he has led the payments product team at Bajaj Finserv Health (8+ direct reports), owning collections, enterprise payouts, multi-acquirer acceptance, recurring payments, loyalty and sub-wallets, and the Recon 360 reconciliation engine for HealthPay.",
+  },
+  {
+    q: "What is Recon 360?",
+    a: "Recon 360 is the centralised financial processing and reconciliation engine for HealthPay and Bajaj Finserv Health pay-ins and payouts, owned end to end by Ravi Sinha. It delivers a reported 99.5% reconciliation accuracy on ₹25 crore (INR 250M) of monthly throughput.",
+  },
+  {
+    q: "What did Ravi Sinha work on at PhonePe?",
+    a: "As Product Solution Engineer at PhonePe (2021–2022) he designed card tokenization flows across Visa, Mastercard and RuPay for SafeCard, contributing to PhonePe's industry-first three-network tokenization milestone, and worked on UPI AutoPay, AePS and UPI Lite.",
+  },
+  {
+    q: "Which payment technologies is Ravi Sinha experienced in?",
+    a: "UPI, UPI AutoPay, UPI Lite, AePS, card network tokenization, recurring payments and mandates, standing instructions, multi-acquirer acceptance, banking API payouts, payment aggregation and split settlements, static and dynamic QR, reconciliation, and RBI and NPCI regulatory implementation.",
+  },
+  {
+    q: "Does Ravi Sinha have AI and automation experience?",
+    a: "Yes. He began his career as an RPA developer building Automation Anywhere and Blue Prism bots, MetaBots and customer-service chatbots, and now focuses on applied AI for payments operations such as exception triage, payout failure analysis and merchant integration copilots.",
+  },
+  {
+    q: "How can I contact Ravi Sinha?",
+    a: "Email ravisinhaengineer@gmail.com or connect on LinkedIn at linkedin.com/in/ravi-sinha-8b0a81171.",
+  },
+];
+
 export const education = {
   degree: "B.Tech., Electronics & Instrumentation Engineering",
   school: "International Institute of Telecom and Technology, Punjab",
